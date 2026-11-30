@@ -63,12 +63,11 @@ create table comments(
     postId int not null,
     id int auto_increment,
     name varchar(100) not null,
-    email int not null,
+    email varchar(255) not null,
     body text not null,
 
     constraint pk_comments primary key(id),
-    constraint fk_comments_posts foreign key (postId) references posts(id),
-    constraint fk_comments_user foreign key (email) references users(id) 
+    constraint fk_comments_posts foreign key (postId) references posts(id)
 )COMMENT = "Tabla de comentarios json placeholder";
 
 create table albums(
