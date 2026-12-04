@@ -16,11 +16,11 @@ create table addresses(
     zipcode varchar(20) not null,
     geo integer not null,
 
-    constraint pk_adresses primary key(id),
-    constraint fk_adresses_geo foreign key (geo) references geos(id)
+    constraint pk_addresses primary key(id),
+    constraint fk_addresses_geo foreign key (geo) references geos(id)
 
 
-) COMMENT = "Tabla de adresses de usuarios";
+) COMMENT = "Tabla de addresses de usuarios";
 
 create table companies(
     id int auto_increment,
@@ -38,12 +38,12 @@ create table users(
     username varchar(30) not null,
     email varchar(255) not null,
     address integer not null,
-    phone varchar(15) not null,
+    phone varchar(30) not null,
     website varchar (255) not null,
     company int not null,
 
     constraint pk_users primary key(id),
-    constraint fk_users_adresses foreign key(address) references adresses(id),
+    constraint fk_users_addresses foreign key(address) references addresses(id),
     constraint fk_users_company foreign key(company) references companies(id)
 )COMMENT = "Tabla de usuarios de json Placeholder";
 
@@ -73,18 +73,18 @@ create table comments(
 create table albums(
     userId int not null,
     id int auto_increment,
-    title varchar(30),
+    title varchar(100) not null,
 
     constraint pk_albums primary key(id),
     constraint fk_albums_users foreign key (userId) references users(id)
-)COMMENT = "Tabla de comentarios json placeholder";
+)COMMENT = "Tabla de albums json placeholder";
 
 create table photos(
     albumId int not null,
     id int auto_increment,
-    title varchar(50) not null,
-    url varchar(60) not null,
-    thumbnailUrl varchar(60) not null,
+    title varchar(150) not null,
+    url varchar(255) not null,
+    thumbnailUrl varchar(255) not null,
 
     constraint pk_photos primary key(id),
     constraint fk_photos_albums foreign key (albumId) references albums (id)
@@ -94,11 +94,11 @@ create table photos(
 create table todos(
     userId int not null,
     id int auto_increment,
-    title varchar(100),
+    title varchar(100) not null,
     completed boolean not null default 0,
 
     constraint pk_todos primary key (id),
-    constraint pk_todos_users foreign key references users (id)
+    constraint pk_todos_users foreign key(userId) references users (id)
 )COMMENT = "Tabla de todos jsonplaceholder";
 
 -- hola
