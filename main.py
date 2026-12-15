@@ -1,9 +1,4 @@
-import requests
-from auxiliares.urls import users_url
+"""Punto de entrada de la aplicación JSONPlaceholder."""
 
-respuesta = requests.get(users_url, timeout=10)
-
-print(f"\n{respuesta.status_code}")
-print(f"\n{respuesta.headers}")
-print(f"\n{respuesta.content}")
-print(f"\n{respuesta.json}")
+from presentacion.menu_api import menu_principal
+menu_principal()
